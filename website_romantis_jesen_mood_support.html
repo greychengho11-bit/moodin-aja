@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jesen 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffd6e7,#d6f0ff,#efe1ff);overflow:hidden}
+.container{text-align:center;padding:30px;background:rgba(255,255,255,0.75);backdrop-filter:blur(10px);border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.1);max-width:520px;animation:fadeIn 1s ease}
+
+h1{font-size:22px;margin-bottom:20px;color:#ff4f8b}
+button{padding:14px 24px;border:none;border-radius:20px;margin:8px;font-size:17px;cursor:pointer;transition:0.3s}
+
+.baik{background:#ff8fb1;color:white}
+.tidak{background:#8ecbff;color:white}
+.replay{background:#ff77a8;color:white}
+.gameBtn{background:#9b8cff;color:white}
+.gameBtn2{background:#ff9ec7;color:white}
+.gameBtn3{background:#7ed6c4;color:white}
+.endingBtn{background:#ff4f8b;color:white}
+button:hover{transform:scale(1.08)}
+
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:white;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.2);width:320px;text-align:center;transition:0.4s;z-index:10}
+.popup.show{transform:translate(-50%,-50%) scale(1)}
+
+.bigWin{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+text-align:center;
+z-index:999;
+font-size:22px;
+color:#ff4f8b;
+transition:0.4s;
+}
+
+.bigWin.show{transform:translate(-50%,-50%) scale(1)}
+
+textarea{width:100%;height:90px;padding:10px;border-radius:15px;border:1px solid #ddd;margin-top:10px;resize:none}
+.send{background:#ff77a8;color:white;margin-top:10px}
+.hidden{display:none}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.heart{position:fixed;font-size:24px;animation:float 6s linear infinite}
+@keyframes float{0%{transform:translateY(100vh)}100%{transform:translateY(-10vh)}}
+
+.bear{position:fixed;font-size:32px;animation:floatBear 8s linear infinite}
+@keyframes floatBear{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+
+.typing{white-space:pre-line}
+.music{position:fixed;bottom:15px;right:15px;background:white;padding:10px 15px;border-radius:20px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.15)}
+
+.gameBox{margin-top:20px;padding:15px;border-radius:20px;background:#fff0f6}
+
+.ball{width:90px;height:90px;border-radius:50%;background:#ff8fb1;position:relative;cursor:pointer;margin:20px auto;font-size:40px;display:flex;align-items:center;justify-content:center}
+
+.catchArea{position:relative;height:260px;background:#fff;border-radius:15px;overflow:hidden;margin-top:10px}
+.fall{position:absolute;font-size:36px;cursor:pointer}
+
+.stressBtn{font-size:60px;padding:30px;border-radius:20px;background:#ffd1dc;display:inline-block;cursor:pointer}
+
+/* ENDING */
+.endingWrap{text-align:center}
+.bigHeart{
+font-size:90px;
+cursor:pointer;
+transition:0.2s;
+display:inline-block;
+}
+.explode{
+animation:explode 0.5s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1)}
+50%{transform:scale(2)}
+100%{transform:scale(0);opacity:0}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+<h1>
+Allowww thayangnaa athwuu, jesen aldy geolll kecayangannn!!!.. gimanaaa harii inii??
+</h1>
+
+<button class="baik" onclick="baikClick()">Baik 💖</button>
+<button class="tidak" onclick="tidakClick()">Tidak Baik 🥺</button>
+</div>
+
+<div class="bigWin" id="winBox">
+wihhh hebatt bangettt kamuuu sayangggggggggg... selaluuu hebatt dan kerennnnnnn 💖🧸
+<br><br>
+<button onclick="closeWin()" class="replay">lanjut main</button>
+</div>
+
+<div class="popup" id="popup">
+<p id="popupText"></p>
+<div id="curhatBox" class="hidden">
+<textarea id="curhat" placeholder="ketik curhatan thawmuu disini thayang..."></textarea>
+<button class="send" onclick="kirimCurhat()">Kirim ke athwuu 💌</button>
+</div>
+<button id="lanjut" class="send hidden" onclick="closePopup()">lanjut thayang</button>
+</div>
+
+<audio id="music" loop autoplay>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-ambient-110624.mp3">
+</audio>
+
+<audio id="clickSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_0c6f0b0f9e.mp3?filename=click-124467.mp3">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<script>
+const popup=document.getElementById("popup")
+const popupText=document.getElementById("popupText")
+const lanjut=document.getElementById("lanjut")
+const curhatBox=document.getElementById("curhatBox")
+const main=document.getElementById("main")
+const clickSound=document.getElementById("clickSound")
+const winBox=document.getElementById("winBox")
+
+function playClick(){clickSound.currentTime=0;clickSound.play()}
+function showWin(){winBox.classList.add("show");spawnHearts();spawnBears()}
+function closeWin(){winBox.classList.remove("show")}
+
+function baikClick(){playClick();popup.classList.add("show");popupText.innerText="alhamdulillahh kesayangan athwuu baik baik sajaa.. tetap tabur euforia kebahagiaan iaaa.. i always loving u 💗";lanjut.classList.remove("hidden")}
+
+function tidakClick(){playClick();popup.classList.add("show");popupText.innerText="thewnapaaa thayangnaa athwuuu???.. cinii peyukk eyatt eyattt camaa tiumm athwuuu xixixiii... bwolehh ketikk tidaaaa keluhan thawmuu apwaaa????";setTimeout(()=>{curhatBox.classList.remove("hidden")},3000)}
+
+function closePopup(){playClick();popup.classList.remove("show");main.classList.add("hidden");showMotivation()}
+function kirimCurhat(){playClick();popup.classList.remove("show");main.classList.add("hidden");showMotivation()}
+
+function showMotivation(){
+main.innerHTML=`
+<div>
+<h1 id="typing"></h1>
+<button class="gameBtn" onclick="openGame()">tap bola stress 😤</button>
+<button class="gameBtn2" onclick="openCatch()">tangkap love jatuh 💖</button>
+<button class="gameBtn3" onclick="openSmash()">pencet pelampiasan 😡</button>
+<button class="endingBtn" onclick="openEnding()">slide terakhir 💥</button>
+<button class="replay" onclick="location.reload()">replay dari awal 💞</button>
+<div id="gameArea"></div>
+</div>
+`
+main.classList.remove("hidden")
+
+typeText("haii jesen aldy geol kesayangan greynathan… athwu tau hari thawmu mungkin capek, mungkin berat… tapi athwu selalu bangga sama thawmu. thawmu kuat, thawmu hebat. terimakasih sudah bertahan dan tetap semangat menjalani hari berikutnya dan jangan lupa tabur euforia kebahagiaan terus yaa cintakuuuuuuuu… i love you 💖")
+spawnHearts();spawnBears()
+}
+
+function typeText(text){let i=0;const el=document.getElementById("typing");function typing(){if(i<text.length){el.innerHTML+=text.charAt(i);i++;setTimeout(typing,30)}}typing()}
+
+// ENDING SLIDE
+function openEnding(){
+playClick()
+const game=document.getElementById("gameArea")
+let size=1
+
+game.innerHTML=`
+<div class="gameBox endingWrap">
+<h3>pencet love nya buat lepasin stress 💖</h3>
+<div class="bigHeart" id="bigHeart">💖</div>
+<p>tap terus yaa thayang...</p>
+</div>
+`
+
+const heart=document.getElementById("bigHeart")
+
+heart.onclick=function(){
+playClick()
+size+=0.2
+heart.style.transform=`scale(${size})`
+
+if(size>=3){
+heart.classList.add("explode")
+spawnHearts();spawnBears()
+
+setTimeout(()=>{
+alert("semoga setelah ini kamu baik baik ajaaa iaaaa 💖")
+},400)
+}
+}
+}
+
+// GAME 1
+function openGame(){playClick();const game=document.getElementById("gameArea");let score=0
+game.innerHTML=`<div class="gameBox"><h3>tap bola buat lampiasin 😤</h3><p>score: <span id="score">0</span></p><div class="ball" id="ball">💢</div></div>`
+const ball=document.getElementById("ball")
+ball.onclick=function(){playClick();score++;document.getElementById("score").innerText=score;ball.style.left=Math.random()*200-100+"px";ball.style.top=Math.random()*50+"px";if(score==20)showWin()}
+}
+
+// GAME 2
+function openCatch(){playClick();const game=document.getElementById("gameArea");let score=0
+game.innerHTML=`<div class="gameBox"><h3>tangkap love biar mood naik 💖</h3><p>score: <span id="score2">0</span></p><div class="catchArea" id="area"></div></div>`
+const area=document.getElementById("area")
+setInterval(()=>{
+const love=document.createElement("div")
+love.className="fall"
+love.innerHTML="💖"
+love.style.left=Math.random()*90+"%"
+area.appendChild(love)
+let top=0
+const fall=setInterval(()=>{
+top+=3
+love.style.top=top+"px"
+if(top>220){love.remove();clearInterval(fall)}
+},30)
+
+love.onclick=function(){playClick();score++;document.getElementById("score2").innerText=score;love.remove();clearInterval(fall);if(score==20)showWin()}
+},800)
+}
+
+// GAME 3
+function openSmash(){playClick();const game=document.getElementById("gameArea");let score=0
+game.innerHTML=`<div class="gameBox"><h3>pencet buat lampiasin emosi 😡</h3><p>tap: <span id="score3">0</span></p><div class="stressBtn" id="stress">😡</div></div>`
+const stress=document.getElementById("stress")
+stress.onclick=function(){playClick();score++;document.getElementById("score3").innerText=score;stress.innerHTML=["😡","😤","💢","🥺","😠","💖"][Math.floor(Math.random()*6)];if(score==20)showWin()}
+}
+
+function spawnHearts(){setInterval(()=>{const heart=document.createElement("div");heart.className="heart";heart.style.left=Math.random()*100+"vw";heart.innerHTML="💖";document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000)},300)}
+function spawnBears(){setInterval(()=>{const bear=document.createElement("div");bear.className="bear";bear.style.left=Math.random()*100+"vw";bear.innerHTML="🧸";document.body.appendChild(bear);setTimeout(()=>bear.remove(),8000)},1200)}
+
+function toggleMusic(){const music=document.getElementById("music");if(music.paused){music.play()}else{music.pause()}}
+</script>
+
+</body>
+</html>
